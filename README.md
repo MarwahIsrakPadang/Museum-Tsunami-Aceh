@@ -1,33 +1,33 @@
-# Sistem Manajemen Pengunjung Museum Tsunami Aceh (Web NFC)
+# Sistem Manajemen Pengunjung Museum Tsunami Aceh
 
-Aplikasi berbasis web untuk mendigitalisasi dan memantau alur kunjungan di **Museum Tsunami Aceh** menggunakan gelang/stiker NFC pasif (**NTAG**) melalui **Web NFC API** pada browser Chrome for Android.
+Aplikasi berbasis web untuk digitalisasi pencatatan kunjungan dan pemantauan durasi berkunjung di **Museum Tsunami Aceh**, Banda Aceh, dengan integrasi gelang/tag **NFC pasif (NTAG)** menggunakan **Web NFC API**.
 
-## Tech Stack
-- **Backend:** Laravel 13 (PHP 8.4) + Laravel Sanctum + MySQL
-- **Frontend:** Vue 3 (Composition API) + Vite + Pinia + Vue Router + Tailwind CSS
-- **Hardware:** Web NFC API (`NDEFReader`) untuk membaca UID chip NFC (NTAG213/215/216)
+## Ringkasan Proyek
+
+Sistem ini dirancang untuk membantu pengelola museum dalam:
+
+- Mengelola pendaftaran pengunjung secara mandiri maupun melalui loket administrasi.
+- Menautkan identitas pengunjung dengan gelang NFC unik sekali pakai (_one-time use wristband_) serta penerbitan nomor urut kunjungan harian.
+- Mencatat waktu masuk (_check-in_) dan waktu keluar (_check-out_) secara cepat melalui pemindaian NFC pada perangkat seluler tanpa instalasi aplikasi tambahan.
+- Menghitung durasi kunjungan secara otomatis dan menyajikan statistik kunjungan harian secara _real-time_.
 
 ## Fitur Utama
-- **Publik (`/`):** Statistik kunjungan harian real-time tanpa PII, informasi zona edukasi memorial, dan formulir pendaftaran mandiri.
-- **Admin (`/admin/dashboard`, `/admin/pengunjung`, `/admin/gelang`):** Monitoring KPI harian, ekspor CSV, manajemen pengunjung & penautan gelang NFC, serta inventaris gelang NFC dengan fitur *Tap NFC*.
-- **Gate In (`/gate/checkin`):** Pemindaian Web NFC untuk check-in masuk + fallback pencarian manual (Nama/Nomor ID).
-- **Gate Out (`/gate/checkout`):** Pemindaian Web NFC untuk check-out keluar, kalkulasi durasi berkunjung otomatis (menit), + fallback pencarian manual.
 
-## Instalasi & Menjalankan
-```bash
-composer install
-npm install
-cp .env.example .env
-php artisan key:generate
-php artisan migrate --seed
-npm run build
-```
+- **Portal Publik:** Informasi edukasi museum, ringkasan statistik kunjungan agregat harian (tanpa menampilkan data pribadi), serta formulir pendaftaran pengunjung mandiri.
+- **Dashboard Administrasi:** Pemantauan arus kunjungan harian, pengelolaan data pengunjung, penautan gelang NFC, riwayat kunjungan berdasarkan tanggal, serta manajemen inventaris gelang NFC.
+- **Layanan Gerbang Masuk & Keluar:** Antarmuka responsif (_mobile-first_) untuk pemindaian gelang NFC saat _check-in_ dan _check-out_, dilengkapi fitur pencarian manual sebagai cadangan (_fallback_) serta kalkulasi durasi berkunjung otomatis.
+- **Pemisahan Hak Akses:** Kontrol akses berbasis peran (_Role-Based Access Control_) untuk menjaga keamanan data operasional antar petugas.
 
-## Akun Default (Seeder)
-| Role | Username | Password |
-| :--- | :--- | :--- |
-| Admin | `admin` | `password123` |
-| Petugas Check-in | `checkin` | `password123` |
-| Petugas Check-out | `checkout` | `password123` |
+## Teknologi yang Digunakan
 
-> **Catatan Web NFC:** Pemindaian NFC fisik memerlukan **Chrome for Android** di perangkat Android ber-NFC dan diakses melalui protokol **HTTPS**.
+| Komponen                | Teknologi                                         |
+| :---------------------- | :------------------------------------------------ |
+| **Backend**             | Laravel, PHP, RESTful API, Token Authentication   |
+| **Frontend**            | Vue.js 3, Vite, Pinia, Vue Router, Tailwind CSS   |
+| **Basis Data**          | MySQL                                             |
+| **Integrasi Perangkat** | Web NFC API (`NDEFReader`) & Tag NFC Pasif (NTAG) |
+
+## Persyaratan Lingkungan
+
+- **Server:** PHP 8.2+, Composer, Node.js, dan MySQL.
+- **Pemindaian NFC Fisik:** Smartphone Android dengan fitur NFC aktif, peramban **Google Chrome for Android**, serta koneksi **HTTPS**.
