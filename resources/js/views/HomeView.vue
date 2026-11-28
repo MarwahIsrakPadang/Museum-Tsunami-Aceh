@@ -1,12 +1,14 @@
 <template>
-    <div class="min-h-screen bg-slate-50 text-slate-800">
+    <div ref="pageRef" class="min-h-screen bg-slate-50 text-slate-800">
         <!-- Header -->
         <header class="bg-slate-900/95 backdrop-blur text-white sticky top-0 z-30 border-b border-slate-800">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
                 <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-teal-500/20 border border-teal-400/40 flex items-center justify-center font-extrabold text-teal-300 text-sm">
-                        MTA
-                    </div>
+                    <img
+                        src="/fav%20icon%20Museum.svg"
+                        alt="Logo Museum Tsunami Aceh"
+                        class="h-10 w-auto object-contain"
+                    />
                     <div>
                         <div class="font-bold text-sm sm:text-base leading-tight">Museum Tsunami Aceh</div>
                         <div class="text-[11px] text-slate-400">Sistem Monitoring Kunjungan NFC</div>
@@ -15,37 +17,41 @@
                 <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
                     <a href="#beranda" class="hover:text-white transition">Beranda</a>
                     <a href="#monitoring" class="hover:text-white transition">Monitoring</a>
+                    <a href="#tarif" class="hover:text-white transition">Tarif</a>
                     <a href="#pendaftaran" class="hover:text-white transition">Pendaftaran</a>
                 </nav>
-                <router-link
-                    to="/login"
-                    class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs sm:text-sm font-semibold transition shadow-sm"
-                >
-                    Login Petugas
-                </router-link>
+                <Motion :while-hover="{ scale: 1.04 }" :while-press="{ scale: 0.96 }">
+                    <router-link
+                        to="/login"
+                        class="inline-block px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs sm:text-sm font-semibold transition shadow-sm"
+                    >
+                        Login Petugas
+                    </router-link>
+                </Motion>
             </div>
         </header>
 
         <!-- Hero -->
-        <section id="beranda" class="bg-gradient-to-br from-slate-900 via-slate-800 to-teal-950 text-white py-14 sm:py-20">
+        <section id="beranda" class="bg-gradient-to-br from-slate-900 via-slate-800 to-teal-950 text-white py-12 sm:py-20 overflow-hidden">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="max-w-3xl">
-                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/15 border border-teal-400/30 text-teal-300 text-xs font-semibold mb-4">
-                        Banda Aceh • Memorial & Pusat Edukasi Kebencanaan
-                    </span>
-                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                    <h1 class="hero-stagger text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
                         Selamat Datang di Museum Tsunami Aceh
                     </h1>
-                    <p class="mt-4 text-slate-300 text-base sm:text-lg leading-relaxed">
+                    <p class="hero-stagger mt-4 text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed">
                         Pantau statistik kunjungan secara langsung dan lakukan pendaftaran pengunjung mandiri secara cepat sebelum mengambil gelang NFC di loket administrasi.
                     </p>
-                    <div class="mt-6 flex flex-wrap gap-3">
-                        <a href="#pendaftaran" class="px-5 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-sm transition">
-                            Daftar Kunjungan Mandiri
-                        </a>
-                        <a href="#monitoring" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm transition">
-                            Lihat Statistik Hari Ini
-                        </a>
+                    <div class="hero-stagger mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+                        <Motion :while-hover="{ scale: 1.03 }" :while-press="{ scale: 0.97 }" class="w-full sm:w-auto">
+                            <a href="#pendaftaran" class="inline-flex items-center justify-center w-full sm:w-auto min-h-[44px] px-5 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-sm transition">
+                                Daftar Kunjungan Mandiri
+                            </a>
+                        </Motion>
+                        <Motion :while-hover="{ scale: 1.03 }" :while-press="{ scale: 0.97 }" class="w-full sm:w-auto">
+                            <a href="#monitoring" class="inline-flex items-center justify-center w-full sm:w-auto min-h-[44px] px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm transition">
+                                Lihat Statistik Hari Ini
+                            </a>
+                        </Motion>
                     </div>
                 </div>
             </div>
@@ -53,29 +59,56 @@
 
         <!-- Statistik Publik -->
         <section id="monitoring" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <Motion :while-hover="{ y: -4 }" class="stat-card bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
                     <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Pengunjung</div>
-                    <div class="mt-2 text-3xl font-extrabold text-slate-900">{{ stats.total_pengunjung }}</div>
+                    <div class="mt-2 text-3xl font-extrabold text-slate-900">{{ displayStats.total_pengunjung }}</div>
                     <div class="mt-1 text-xs text-slate-400">Terdaftar hari ini</div>
-                </div>
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-emerald-200 bg-emerald-50/30">
+                </Motion>
+                <Motion :while-hover="{ y: -4 }" class="stat-card bg-white rounded-2xl p-5 shadow-sm border border-emerald-200 bg-emerald-50/30">
                     <div class="text-xs font-semibold text-emerald-700 uppercase tracking-wider">Pengunjung Aktif</div>
-                    <div class="mt-2 text-3xl font-extrabold text-emerald-700">{{ stats.pengunjung_aktif }}</div>
+                    <div class="mt-2 text-3xl font-extrabold text-emerald-700">{{ displayStats.pengunjung_aktif }}</div>
                     <div class="mt-1 text-xs text-emerald-600">Sedang di dalam museum</div>
-                </div>
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+                </Motion>
+                <Motion :while-hover="{ y: -4 }" class="stat-card bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
                     <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Kunjungan Selesai</div>
-                    <div class="mt-2 text-3xl font-extrabold text-slate-900">{{ stats.kunjungan_selesai }}</div>
+                    <div class="mt-2 text-3xl font-extrabold text-slate-900">{{ displayStats.kunjungan_selesai }}</div>
                     <div class="mt-1 text-xs text-slate-400">Telah check-out</div>
-                </div>
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
-                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Rata-rata Durasi</div>
-                    <div class="mt-2 text-3xl font-extrabold text-teal-700">
-                        {{ stats.rata_rata_durasi }} <span class="text-base font-semibold text-slate-500">Menit</span>
+                </Motion>
+            </div>
+        </section>
+
+        <!-- Informasi Tarif Tiket / Gelang NFC -->
+        <section id="tarif" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+            <div class="mb-6">
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Informasi Tarif Tiket / Gelang NFC</h2>
+                <p class="text-sm text-slate-500 mt-1">
+                    Tarif masuk Museum Tsunami Aceh (termasuk gelang NFC sekali pakai yang diambil di loket administrasi).
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <Motion :while-hover="{ y: -4 }" class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Anak-anak / Pelajar</span>
+                        <div class="mt-4 text-3xl font-extrabold text-slate-900">IDR 3K,-</div>
+                        <p class="mt-2 text-xs text-slate-500">Berlaku untuk pengunjung anak-anak dan pelajar sekolah.</p>
                     </div>
-                    <div class="mt-1 text-xs text-slate-400">Estimasi waktu berkunjung</div>
-                </div>
+                </Motion>
+                <Motion :while-hover="{ y: -4 }" class="bg-white rounded-2xl p-6 border border-teal-200 bg-teal-50/30 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold">Mahasiswa / Dewasa</span>
+                        <div class="mt-4 text-3xl font-extrabold text-teal-800">IDR 5K,-</div>
+                        <p class="mt-2 text-xs text-slate-600">Berlaku untuk pengunjung domestik dewasa dan mahasiswa.</p>
+                    </div>
+                </Motion>
+                <Motion :while-hover="{ y: -4 }" class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">Asing / WNA</span>
+                        <div class="mt-4 text-3xl font-extrabold text-slate-900">IDR 20K,-</div>
+                        <p class="mt-2 text-xs text-slate-500">Berlaku untuk wisatawan mancanegara / warga negara asing.</p>
+                    </div>
+                </Motion>
             </div>
         </section>
 
@@ -94,26 +127,26 @@
                 </div>
             </div>
 
-            <div class="grid md:grid-cols-3 gap-5">
-                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="zona-grid grid md:grid-cols-3 gap-5">
+                <div class="zona-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
                     <div class="w-10 h-10 rounded-xl bg-slate-900 text-teal-300 flex items-center justify-center font-bold text-sm mb-4">01</div>
                     <h3 class="font-bold text-slate-900 text-lg">Lorong Tsunami & Sumur Doa</h3>
                     <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-                        Lorong sempit dan gelap dengan gemericik air yang menghadirkan suasana refleksi mendalam menuju ruang Sumur Doa (*Chamber of Blessings*).
+                        Lorong sempit dan gelap dengan gemericik air yang menghadirkan suasana refleksi mendalam menuju ruang Sumur Doa (Chamber of Blessings).
                     </p>
                 </div>
-                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                <div class="zona-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
                     <div class="w-10 h-10 rounded-xl bg-slate-900 text-teal-300 flex items-center justify-center font-bold text-sm mb-4">02</div>
                     <h3 class="font-bold text-slate-900 text-lg">Ruang Audio Visual</h3>
                     <p class="mt-2 text-sm text-slate-600 leading-relaxed">
                         Menampilkan dokumentasi sejarah bencana tsunami 26 Desember 2004 serta materi edukasi kesiapsiagaan bencana bagi generasi mendatang.
                     </p>
                 </div>
-                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                <div class="zona-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
                     <div class="w-10 h-10 rounded-xl bg-slate-900 text-teal-300 flex items-center justify-center font-bold text-sm mb-4">03</div>
                     <h3 class="font-bold text-slate-900 text-lg">Jembatan Harapan</h3>
                     <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-                        *Bridge of Hope* yang dihiasi bendera negara-negara sahabat sebagai simbol solidaritas kemanusiaan dan kebangkitan masyarakat Aceh.
+                        Bridge of Hope yang dihiasi bendera negara-negara sahabat sebagai simbol solidaritas kemanusiaan dan kebangkitan masyarakat Aceh.
                     </p>
                 </div>
             </div>
@@ -121,7 +154,7 @@
 
         <!-- Formulir Pendaftaran Mandiri -->
         <section id="pendaftaran" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div class="form-reveal bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
                 <div class="mb-6">
                     <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Pendaftaran Pengunjung Mandiri</h2>
                     <p class="text-sm text-slate-500 mt-1">
@@ -129,9 +162,15 @@
                     </p>
                 </div>
 
-                <div v-if="feedback.message" :class="feedback.type === 'success' ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-rose-50 border-rose-200 text-rose-800'" class="mb-6 p-4 rounded-xl border text-sm font-medium">
+                <Motion
+                    v-if="feedback.message"
+                    :initial="{ opacity: 0, y: -8 }"
+                    :animate="{ opacity: 1, y: 0 }"
+                    :class="feedback.type === 'success' ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-rose-50 border-rose-200 text-rose-800'"
+                    class="mb-6 p-4 rounded-xl border text-sm font-medium"
+                >
                     {{ feedback.message }}
-                </div>
+                </Motion>
 
                 <form @submit.prevent="submitForm" class="space-y-4">
                     <div class="grid sm:grid-cols-2 gap-4">
@@ -197,13 +236,15 @@
                     </div>
 
                     <div class="flex items-center gap-3 pt-2">
-                        <button
-                            type="submit"
-                            :disabled="submitting"
-                            class="px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-60 text-white font-semibold text-sm transition cursor-pointer"
-                        >
-                            {{ submitting ? 'Mengirim...' : 'Kirim Pendaftaran' }}
-                        </button>
+                        <Motion :while-hover="{ scale: 1.02 }" :while-press="{ scale: 0.97 }">
+                            <button
+                                type="submit"
+                                :disabled="submitting"
+                                class="px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-60 text-white font-semibold text-sm transition cursor-pointer"
+                            >
+                                {{ submitting ? 'Mengirim...' : 'Kirim Pendaftaran' }}
+                            </button>
+                        </Motion>
                         <button
                             type="button"
                             @click="resetForm"
@@ -223,10 +264,20 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, reactive, onMounted, onUnmounted } from 'vue';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Motion } from 'motion-v';
 import api from '@/lib/api';
+import { useLenis } from '@/composables/useLenis';
 
-const stats = ref({
+gsap.registerPlugin(ScrollTrigger);
+useLenis();
+
+const pageRef = ref(null);
+let gsapCtx = null;
+
+const displayStats = reactive({
     total_pengunjung: 0,
     pengunjung_aktif: 0,
     kunjungan_selesai: 0,
@@ -251,10 +302,27 @@ const form = ref(emptyForm());
 const submitting = ref(false);
 const feedback = ref({ type: '', message: '' });
 
+const animateStats = (target) => {
+    gsap.to(displayStats, {
+        total_pengunjung: target.total_pengunjung || 0,
+        pengunjung_aktif: target.pengunjung_aktif || 0,
+        kunjungan_selesai: target.kunjungan_selesai || 0,
+        rata_rata_durasi: target.rata_rata_durasi || 0,
+        duration: 0.9,
+        ease: 'power2.out',
+        snap: {
+            total_pengunjung: 1,
+            pengunjung_aktif: 1,
+            kunjungan_selesai: 1,
+            rata_rata_durasi: 1,
+        },
+    });
+};
+
 const loadStats = async () => {
     try {
         const { data } = await api.get('/public/stats');
-        stats.value = data.data;
+        animateStats(data.data);
     } catch {
         // ignore
     }
@@ -285,5 +353,55 @@ const submitForm = async () => {
     }
 };
 
-onMounted(loadStats);
+onMounted(() => {
+    loadStats();
+
+    gsapCtx = gsap.context(() => {
+        gsap.from('.hero-stagger', {
+            y: 24,
+            opacity: 0,
+            duration: 0.7,
+            stagger: 0.1,
+            ease: 'power3.out',
+        });
+
+        gsap.from('.stat-card', {
+            y: 20,
+            opacity: 0,
+            duration: 0.6,
+            stagger: 0.08,
+            delay: 0.25,
+            ease: 'power2.out',
+        });
+
+        gsap.from('.zona-card', {
+            y: 30,
+            opacity: 0,
+            duration: 0.65,
+            stagger: 0.12,
+            ease: 'power2.out',
+            scrollTrigger: {
+                trigger: '.zona-grid',
+                start: 'top 85%',
+                once: true,
+            },
+        });
+
+        gsap.from('.form-reveal', {
+            y: 28,
+            opacity: 0,
+            duration: 0.7,
+            ease: 'power2.out',
+            scrollTrigger: {
+                trigger: '.form-reveal',
+                start: 'top 85%',
+                once: true,
+            },
+        });
+    }, pageRef.value);
+});
+
+onUnmounted(() => {
+    gsapCtx?.revert();
+});
 </script>

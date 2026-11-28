@@ -1,17 +1,29 @@
 <template>
     <div class="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-teal-950 flex items-center justify-center p-4">
-        <div class="w-full max-w-md bg-white rounded-2xl shadow-xl p-8">
+        <Motion
+            :initial="{ opacity: 0, y: 24, scale: 0.97 }"
+            :animate="{ opacity: 1, y: 0, scale: 1 }"
+            :transition="{ duration: 0.45, ease: 'easeOut' }"
+            class="w-full max-w-md bg-white rounded-2xl shadow-xl p-8"
+        >
             <div class="text-center mb-6">
-                <div class="w-12 h-12 rounded-2xl bg-teal-600 text-white font-extrabold text-lg flex items-center justify-center mx-auto mb-3 shadow-md">
-                    MTA
-                </div>
+                <img
+                    src="/fav%20icon%20Museum.svg"
+                    alt="Logo Museum Tsunami Aceh"
+                    class="h-20 w-auto object-contain mx-auto mb-3 brightness-0"
+                />
                 <h1 class="text-xl font-bold text-slate-900">Login Petugas Museum</h1>
                 <p class="text-xs text-slate-500 mt-1">Museum Tsunami Aceh • Sistem Gelang NFC</p>
             </div>
 
-            <div v-if="errorMsg" class="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
+            <Motion
+                v-if="errorMsg"
+                :initial="{ opacity: 0, y: -6 }"
+                :animate="{ opacity: 1, y: 0 }"
+                class="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold"
+            >
                 {{ errorMsg }}
-            </div>
+            </Motion>
 
             <form @submit.prevent="handleLogin" class="space-y-4">
                 <div>
@@ -37,13 +49,15 @@
                     />
                 </div>
 
-                <button
-                    type="submit"
-                    :disabled="loading"
-                    class="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-60 text-white font-bold text-sm transition cursor-pointer"
-                >
-                    {{ loading ? 'Memverifikasi...' : 'Masuk' }}
-                </button>
+                <Motion :while-hover="{ scale: 1.01 }" :while-press="{ scale: 0.98 }">
+                    <button
+                        type="submit"
+                        :disabled="loading"
+                        class="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-60 text-white font-bold text-sm transition cursor-pointer"
+                    >
+                        {{ loading ? 'Memverifikasi...' : 'Masuk' }}
+                    </button>
+                </Motion>
             </form>
 
             <div class="mt-6 pt-5 border-t border-slate-100 text-center">
@@ -51,13 +65,14 @@
                     &larr; Kembali ke Beranda Publik
                 </router-link>
             </div>
-        </div>
+        </Motion>
     </div>
 </template>
 
 <script setup>
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
+import { Motion } from 'motion-v';
 import { useAuthStore } from '@/stores/auth';
 
 const auth = useAuthStore();

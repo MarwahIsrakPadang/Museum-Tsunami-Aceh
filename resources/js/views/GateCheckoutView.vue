@@ -78,7 +78,15 @@
             </div>
 
             <!-- Panel Hasil Validasi -->
-            <div v-if="result" :class="result.success ? 'bg-teal-700 text-white' : 'bg-rose-600 text-white'" class="rounded-2xl p-6 shadow-md">
+            <Motion
+                v-if="result"
+                :key="result.message + (result.data?.id_kunjungan || '')"
+                :initial="{ opacity: 0, scale: 0.95, y: 10 }"
+                :animate="{ opacity: 1, scale: 1, y: 0 }"
+                :transition="{ duration: 0.25 }"
+                :class="result.success ? 'bg-teal-700 text-white' : 'bg-rose-600 text-white'"
+                class="rounded-2xl p-6 shadow-md"
+            >
                 <div class="text-xs font-bold uppercase tracking-wider opacity-85">
                     {{ result.success ? 'Check-out Berhasil' : 'Validasi Ditolak' }}
                 </div>
@@ -105,7 +113,7 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </Motion>
 
             <!-- Tabel Riwayat Selesai Terbaru -->
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
@@ -134,6 +142,7 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
+import { Motion } from 'motion-v';
 import api from '@/lib/api';
 import { useAuthStore } from '@/stores/auth';
 import { useWebNfc } from '@/composables/useWebNfc';
