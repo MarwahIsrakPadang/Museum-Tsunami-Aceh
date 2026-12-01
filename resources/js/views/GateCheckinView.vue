@@ -184,7 +184,7 @@ const processCheckin = async (payload) => {
 };
 
 const toggleScan = async () => {
-    if (nfc.isScanning.value) {
+    if (nfc.isScanning) {
         nfc.stopScan();
         return;
     }

@@ -161,8 +161,8 @@ const tapNfcForUid = async () => {
         nfc.stopScan();
         alert.value = { type: 'success', message: `UID NFC terbaca: ${uid}` };
     });
-    if (!ok && nfc.errorMessage.value) {
-        alert.value = { type: 'error', message: nfc.errorMessage.value };
+    if (!ok && nfc.errorMessage) {
+        alert.value = { type: 'error', message: nfc.errorMessage };
     }
 };
 
