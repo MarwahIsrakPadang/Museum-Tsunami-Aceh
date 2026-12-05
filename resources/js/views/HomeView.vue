@@ -20,14 +20,6 @@
                     <a href="#tarif" class="hover:text-white transition">Tarif</a>
                     <a href="#pendaftaran" class="hover:text-white transition">Pendaftaran</a>
                 </nav>
-                <Motion :while-hover="{ scale: 1.04 }" :while-press="{ scale: 0.96 }">
-                    <router-link
-                        to="/login"
-                        class="inline-block px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs sm:text-sm font-semibold transition shadow-sm"
-                    >
-                        Login Petugas
-                    </router-link>
-                </Motion>
             </div>
         </header>
 
